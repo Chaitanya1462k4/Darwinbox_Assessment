@@ -78,9 +78,15 @@ def approvals(text: str) -> Check:
     if not action:
         return Check("Write approvals", "N/A", find(r"read[- ]only|no writes?", text))
     policy = find(r"(?:manager|HR|supervisor|director) (?:sign[- ]off|authorization)|(?:no|without|requires?|needs?|with|after|pending|before|following|only with|subject to) (?:\w+ ){0,3}approvals?|approval (?:by|from|is required|not required|is not needed|required)|(?:manager|HR|supervisor|lead|admin|director|approver) (?:must |will |can )?approves?|approved by \w+|approver\s*:\s*\w+|(?:manager|HR|supervisor) approval", text)
-    if policy and not find(r"approval (?:TBD|unknown|pending|unclear|process TBD)|approver (?:unknown|TBD)|no approval (?:mentioned|details)", text):
+    # An explicitly unresolved approver overrides a general approval requirement.
+    unresolved = find(
+        r"(?:approver|approval(?: process)?)(?:\s*:\s*| (?:is )?(?:still )?)"
+        r"(?:TBD|unknown|pending|unclear|not (?:yet )?(?:known|assigned|confirmed))"
+        r"|no approval (?:mentioned|details)", text)
+    if policy and not unresolved:
         return Check("Write approvals", "Present", join(action, policy if policy not in action else ""))
-    return Check("Write approvals", "Missing", action, "Who must authorize the change before it is saved?")
+    evidence = join(action, unresolved if unresolved not in action else "")
+    return Check("Write approvals", "Missing", evidence, "Who must authorize the change before it is saved?")
 
 
 def timeline(parts: list[str]) -> Check:
@@ -109,7 +115,7 @@ def timeline(parts: list[str]) -> Check:
 
 def examples(text: str, parts: list[str], bug: bool) -> Check:
     # Generic complaints don't count as observed outputs.
-    observed = r"actual(?: answer| output| result)?|wrong answer|returns?|shows?|says?|replies|gave|got|responds|displays?|answered|returned|showed|said"
+    observed = r"actual(?: answer| output| result)?|wrong answer|returns?|shows?|says?|replies|gives?|gave|got|responds|displays?|answered|returned|showed|said"
     desired = r"expected(?: answer| output| result)?|should(?: be| say| return| show| display)?|instead of|correct answer"
     if not bug:
         desired += "|output"
@@ -148,8 +154,11 @@ def examples(text: str, parts: list[str], bug: bool) -> Check:
 def analyze(raw: str) -> Analysis:
     text = re.sub(r"[ \t]+", " ", raw.strip())
     parts = [p.strip() for p in re.split(r"(?<=[.!?;])\s+|\n+", text) if p.strip()]
-    bug = bool(find(BUG.removesuffix("|asap"), text) or (find("asap", text) and not find(GOAL, text)))
-    goal = next((p for p in parts if find(f"{GOAL}|{WRITE}|{BUG}", p)
+    # A reported output comparison can describe a bug without saying "wrong".
+    comparison = next((p for p in parts if re.search(
+        r"\b(?:gives|gave|shows|returns|displays|says)\s+.+?\s+instead of\s+\S+", p, re.I)), "")
+    bug = bool(comparison or find(BUG.removesuffix("|asap"), text) or (find("asap", text) and not find(GOAL, text)))
+    goal = comparison or next((p for p in parts if find(f"{GOAL}|{WRITE}|{BUG}", p)
                  and len(p.split()) >= 3
                  and not re.fullmatch(r"(?i)(?:please )?(?:fix (?:it )?asap|(?:we |i )?need help(?: asap)?)[.!]?", p)), "")
     # An approver alone is not evidence of who uses the workflow.

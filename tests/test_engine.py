@@ -86,3 +86,25 @@ def test_approver_is_not_a_user() -> None:
 def test_expected_only() -> None:
     result = analyze("Broken leave bot for employees. Expected: 5 days.")
     assert result.checks[2].ask == "What exact incorrect response did you see?"
+
+
+def test_unknown_approver_blocks_a_write() -> None:
+    result = analyze(CASES[3]["request"] + " Approval is required but the approver is unknown.")
+    assert [c.label for c in result.missing] == ["Write approvals"]
+    assert "approver is unknown" in result.missing[0].evidence
+    assert "Who must authorize" in reply(result)
+
+
+def test_natural_balance_comparison() -> None:
+    issue = "The leave bot gives 9 days instead of 7 days."
+    result = analyze(issue + " Contractors see this every morning. No recent changes. "
+                     "Workday via OAuth. Anita will test by Friday.")
+    assert result.kind == "Bug/fix"
+    assert result.checks[0].evidence == result.checks[2].evidence == issue
+    assert result.verdict == "READY"
+    assert "?" not in reply(result)
+    assert analyze(issue).checks[2].status == "Present"
+
+
+def test_new_build_alternative_is_not_a_bug() -> None:
+    assert analyze("Build a bot for employees to use Slack instead of email.").kind == "New build"

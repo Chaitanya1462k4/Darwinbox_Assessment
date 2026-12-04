@@ -60,7 +60,7 @@ Next I would collect reviewer corrections, expand the regression cases for ambig
 - Empty input, sample switching, and an LLM provider timeout
 
 ## Verification notes
-Verified: 24 automated tests, a key-free Streamlit test, and manual Chrome runs covering sample loading, analysis, editing and both downloads.
+All 27 automated tests passed, including the key-free Streamlit workflow. The tests cover an unknown approver and a bug described as “gives 9 days instead of 7 days.” Chrome runs also covered sample loading, analysis, editing and both downloads.
 
 Optional wording: tested live against Groq (model: openai/gpt-oss-120b, December 2026). The live test caught one integration bug that the simulated-failure test could not: Groq's firewall rejected Python's default urllib User-Agent (HTTP 403, error 1010). Fixed by sending an explicit User-Agent. If the provider fails, is slow, or returns text that fails validation, the app keeps the local draft.
 
