@@ -1,5 +1,7 @@
 # Client Request → Solution Brief Builder
 
+[Open the live app on Streamlit](https://client-brief-builder.streamlit.app/)
+
 Turn an HR email or chat message into an evidence checklist, a client reply and a compact Markdown brief. The local engine works without a key. There is no database, authentication or deployment step.
 
 ## Run locally
