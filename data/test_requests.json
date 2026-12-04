@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Onboarding across five systems",
+    "request": "Build an onboarding bot for our 5 HR systems by Friday",
+    "verdict": "BLOCKED",
+    "missing": [
+      "Users",
+      "Examples",
+      "Systems & access"
+    ]
+  },
+  {
+    "name": "Urgent leave issue",
+    "request": "Leave bot is giving wrong answers, fix ASAP",
+    "verdict": "BLOCKED",
+    "missing": [
+      "Affected users",
+      "Examples",
+      "Systems & access",
+      "Tester & dates",
+      "When it happens",
+      "Recent changes"
+    ]
+  },
+  {
+    "name": "Leave submission with approval",
+    "request": "Build a bot for employees to submit leave requests. Use Darwinbox via OAuth2. Example: Book Monday off → Pending manager approval. Manager approval is required before submission. Priya Shah will test by 12 December.",
+    "verdict": "READY",
+    "missing": []
+  },
+  {
+    "name": "Address update without approval",
+    "request": "Allow employees to update their home address in Workday via a service account. Input: New address → Address saved. Ravi will test by Friday.",
+    "verdict": "BLOCKED",
+    "missing": [
+      "Write approvals"
+    ]
+  },
+  {
+    "name": "Read-only policy lookup",
+    "request": "Build a read-only policy lookup for new hires. Use SharePoint via SSO. Example: How long is probation? → Six months. Maya will test by 15 January.",
+    "verdict": "READY",
+    "missing": []
+  },
+  {
+    "name": "Incorrect balance, expected value absent",
+    "request": "The leave bot returns wrong balances for contractors. Actual answer: 9 days for Sam. Happens every morning since Monday. No recent changes. Workday sandbox access is available. Anita will test by Friday.",
+    "verdict": "BLOCKED",
+    "missing": [
+      "Examples"
+    ]
+  },
+  {
+    "name": "Tester named, no date",
+    "request": "Build a payslip viewer for staff. Use SAP via SSO. Example: Latest payslip → November PDF. Tester: Deepa.",
+    "verdict": "READY",
+    "missing": []
+  },
+  {
+    "name": "Conflicting urgency",
+    "request": "Build a leave lookup for managers by Friday... no rush. Workday via OAuth. Example: Team absence → List of names. Leo will test.",
+    "verdict": "READY",
+    "missing": []
+  },
+  {
+    "name": "Forwarded HR email",
+    "request": "Hi team, thanks for bearing with us through payroll week. We went back and forth with the regional leads and postponed the larger redesign. A smaller thing would help a lot in the meantime. Please build a directory lookup for recruiters. The original spreadsheet has been retired. We now use BambooHR and Slack. For example: Find Nina → Nina Patel, London office. There is no need for the analytics work we discussed last quarter. Meera Rao will test by 21 March. Thanks again for fitting this in.",
+    "verdict": "READY",
+    "missing": []
+  },
+  {
+    "name": "One-word request",
+    "request": "help",
+    "verdict": "BLOCKED",
+    "missing": [
+      "Problem & goal",
+      "Users",
+      "Examples",
+      "Systems & access",
+      "Tester & dates"
+    ]
+  }
+]
