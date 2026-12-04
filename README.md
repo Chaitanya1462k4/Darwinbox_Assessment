@@ -14,7 +14,7 @@ py -3.11 -m venv .venv
 
 On macOS or Linux, create the environment with `python3 -m venv .venv` and substitute `.venv/bin/python` in the remaining commands. To run the tests from the project folder, use the environment's Python with `-m pytest -q`.
 
-Choose **Leave submission with approval** and click **Analyze** for a complete request. Try **Incorrect balance, expected value absent** next. Append “Expected answer: 7 days.” and analyze again to clear the only blocker. The two-minute captioned walkthrough is in the submission ZIP.
+Choose **Leave submission with approval** and click **Analyze** for a complete request. Try **Incorrect balance, expected value absent** next. Append “Expected answer: 7 days.” and analyze again to clear the only blocker. A two-minute captioned walkthrough is included in this repository: [demo.mp4](demo.mp4).
 
 Edit either draft, then click outside the editor or press Ctrl+Enter to commit the edit. Expand **Copy text** for the copy icon or download the current draft. Both extensions preserve the same source text. Changing the request, loading a sample or analyzing again replaces the drafts. Save any edits first.
 
